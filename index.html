@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For My Love Tehsheem ❤️ | 2026 Recap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  :root {
+    --bg-pink: #fce8ee;
+    --bg-deep: #f9dce4;
+    --card: #ffffff;
+    --maroon: #6e1730;
+    --rose: #a83256;
+    --tag-bg: rgba(244, 143, 168, 0.92);
+    --text-muted: #96727f;
+    --line: #f7d9e2;
+    --shadow-card: 0 20px 60px rgba(168, 50, 86, 0.12);
+    --shadow-photo: 0 8px 24px rgba(168, 50, 86, 0.12);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 0%, #fff9fb 0%, var(--bg-pink) 55%, var(--bg-deep) 100%);
+    color: var(--maroon);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .landing {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: radial-gradient(circle at 50% 45%, #fff9fa 0%, #fce9ef 60%, #f9dce4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .landing.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+  .intro-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 46px 30px 40px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(212, 120, 145, 0.2);
+    border: 1px solid rgba(255,255,255,0.9);
+  }
+  .intro-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #b08290;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--maroon);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .intro-sub {
+    font-size: 13px;
+    color: #8a6570;
+    margin-bottom: 26px;
+  }
+  .intro-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f67e98 0%, #e8567a 100%);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(232, 86, 122, 0.35);
+    transition: transform 0.2s ease;
+  }
+  .intro-btn:active { transform: scale(0.96); }
+
+  .app { display: none; padding-bottom: 100px; max-width: 960px; margin: 0 auto; }
+  .app.show { display: block; }
+
+  .top-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 246, 249, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(247, 217, 226, 0.8);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-dot {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f79bb2, #d93864);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    box-shadow: 0 6px 16px rgba(217, 56, 100, 0.3);
+  }
+  .brand-info h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--maroon);
+    line-height: 1;
+  }
+  .brand-info span {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--rose);
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 99px;
+    box-shadow: 0 4px 12px rgba(168,50,86,0.08);
+  }
+
+  .page { display: none; padding: 24px 18px; animation: fadeUp 0.45s ease forwards; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .serif-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #8f5c6c;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .sub-caption {
+    font-size: 11.5px;
+    color: #a98793;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .aesthetic-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 26px 22px;
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 12px 34px rgba(168, 50, 86, 0.08);
+    margin-bottom: 16px;
+    transition: transform 0.25s ease;
+  }
+  .aesthetic-card:active { transform: scale(0.98); }
+  .aesthetic-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--maroon);
+    margin-bottom: 6px;
+  }
+  .aesthetic-card p {
+    font-size: 13px;
+    color: #7d5a66;
+    line-height: 1.65;
+  }
+    .home-hero {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 36px 22px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #fff;
+    margin-bottom: 20px;
+  }
+  .home-hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--maroon);
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+  .home-hero p {
+    font-size: 13px;
+    color: #8a6570;
+    margin-bottom: 20px;
+  }
+  .btn-pink {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #f67e98, #e8567a);
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(232, 86, 122, 0.32);
+    transition: transform 0.2s;
+  }
+  .btn-pink:active { transform: scale(0.96); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(168, 50, 86, 0.07);
+    border: 1px solid #fff;
+  }
+  .stat-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--rose);
+  }
+  .stat-box span {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .cd-wrap {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 28px rgba(168, 50, 86, 0.08);
+  }
+  .cd-wrap h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #966474;
+    margin-bottom: 14px;
+  }
+  .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cd-cell {
+    background: #fdf0f4;
+    border-radius: 14px;
+    padding: 10px 4px;
+    border: 1px solid #f9dae4;
+  }
+  .cd-cell b {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--maroon);
+  }
+  .cd-cell small { font-size: 9px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
+
+  .masonry { columns: 3; column-gap: 12px; }
+  @media (max-width: 680px) {
+    .masonry { columns: 2; column-gap: 10px; }
+  }
+
+  .photo-card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-photo);
+    background: #f8dce4;
+    transition: transform 0.3s ease;
+  }
+  .photo-card:hover { transform: translateY(-3px); }
+
+  .photo-card img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    min-height: 140px;
+  }
+
+  .tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: var(--tag-bg);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 99px;
+    letter-spacing: 0.2px;
+  }
+
+  .quote-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(168, 50, 86, 0.08);
+    position: relative;
+    border-left: 4px solid #f28aa5;
+  }
+  .quote-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--maroon);
+    margin-bottom: 10px;
+  }
+  .quote-box span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  .form-row { margin-bottom: 14px; }
+  .form-row label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .form-row input, .form-row textarea {
+    width: 100%;
+    background: #fff9fb;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 15px;
+    color: var(--maroon);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .form-row input:focus, .form-row textarea:focus {
+    border-color: #ec5b81;
+    background: #fff;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 540px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid #f7d7e1;
+    border-radius: 26px;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    box-shadow: 0 16px 40px rgba(168, 50, 86, 0.18);
+    z-index: 100;
+  }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: #b38b98;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 7px 8px;
+    border-radius: 16px;
+    min-width: 42px;
+    transition: all 0.25s ease;
+  }
+  .nav-btn i { font-style: normal; font-size: 18px; }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #f67e98, #e8567a);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(232, 86, 122, 0.35);
+    transform: translateY(-2px);
+  }
+
+  @media (min-width: 640px) {
+    .stats-row { grid-template-columns: repeat(4, 1fr); }
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- LANDING SCREEN -->
+  <div class="landing" id="landing">
+    <div class="intro-card">
+      <div class="intro-eyebrow">A Little Universe Just For You</div>
+      <h1 class="intro-title">For My Love<br>Tehsheem ❤️</h1>
+      <p class="intro-sub">You are my favorite chapter in life.</p>
+      <button class="intro-btn" onclick="enterApp()">See Our Memories 🌸</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app" id="app">
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-dot">T</div>
+        <div class="brand-info">
+          <h1>Tehsheem</h1>
+          <span>2026 Recap Memory</span>
+        </div>
+      </div>
+      <div class="header-tag">2026 → 2027</div>
+    </header>
+
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <div class="home-hero">
+        <div class="intro-eyebrow" style="margin-bottom:12px;">🌸 Our Special Recap</div>
+        <h2>A Beautiful Year<br>Remembered</h2>
+        <p>Har lamha, har muskurahat — sab kuch yahan mehfooz hai.</p>
+        <button class="btn-pink" onclick="goPage('gallery')">Moments We Keep 🖼️</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><h4>365</h4><span>Days</span></div>
+        <div class="stat-box"><h4>12</h4><span>Months</span></div>
+        <div class="stat-box"><h4>50+</h4><span>Photos</span></div>
+        <div class="stat-box"><h4>∞</h4><span>Love</span></div>
+      </div>
+
+      <div class="cd-wrap">
+        <h5>~ Time left for 2027 ~</h5>
+        <div class="cd-grid">
+          <div class="cd-cell"><b id="d">00</b><small>Days</small></div>
+          <div class="cd-cell"><b id="h">00</b><small>Hours</small></div>
+          <div class="cd-cell"><b id="m">00</b><small>Mins</small></div>
+          <div class="cd-cell"><b id="s">00</b><small>Secs</small></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="aesthetic-card" onclick="goPage('about')">
+          <h3>👑 About Tehsheem</h3>
+          <p>Ek pyari si rooh aur 2026 ka khoobsurat safar.</p>
+        </div>
+        <div class="aesthetic-card" onclick="goPage('memories')">
+          <h3>💭 Best Memories</h3>
+          <p>Woh lamhe jo hamesha dil ke qareeb rahenge.</p>
+        </div>
+      </div>
+    </section>
+        <!-- ABOUT -->
+    <section class="page" id="about">
+      <h2 class="serif-title">About Tehsheem</h2>
+      <p class="sub-caption">The heart behind these memories</p>
+
+      <div class="home-hero" style="padding:28px 20px;">
+        <div style="width:82px;height:82px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#f79bb2,#d93864);display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;box-shadow:0 10px 24px rgba(217,56,100,0.3);">👑</div>
+        <h2 style="font-size:30px;">Queen of My Heart</h2>
+        <p>Kind, caring aur hamesha dil jeetne wali muskurahat. 🌸</p>
+      </div>
+
+      <div class="two-col">
+        <div class="aesthetic-card">
+          <h3>🌟 Personality</h3>
+          <p>Positive energy, soft nature aur sab ka khayal rakhne wali.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>💫 Dreams</h3>
+          <p>2027 me naye pahaad sar karne hain aur aur bhi chamakna hai.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>🎨 Passions</h3>
+          <p>Creativity, pyari baatein aur chote-chote khushi ke lamhe.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>💖 Vibe</h3>
+          <p>Jahan ho, wahan roshni aur sukoon ho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="page" id="memories">
+      <h2 class="serif-title">2026 Timeline</h2>
+      <p class="sub-caption">A year full of golden chapters</p>
+
+      <div class="two-col">
+        <div class="aesthetic-card">
+          <h3>🌸 January — New Start</h3>
+          <p>Saal ki shuruaat nayi umeedon aur pyari yaadon ke saath.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>☀️ Summer — Golden Days</h3>
+          <p>Dhoop, hansi, masti aur be-fikar lamhe.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>🍂 Autumn — Cozy Vibes</h3>
+          <p>Thandi hawaayein, lambi baatein aur sukoon.</p>
+        </div>
+        <div class="aesthetic-card">
+          <h3>❄️ Winter — Warm Heart</h3>
+          <p>Saal ka aakhri hissa, sabse khaas yaadon ke saath.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="page" id="gallery">
+      <h2 class="serif-title">Moments We Keep</h2>
+      <p class="sub-caption">Capturing our favorite memories together</p>
+
+      <div class="masonry">
+        <div class="photo-card">
+          <img src="images/photo1.jpg" alt="Memory 1" />
+          <span class="tag">#TheBride</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo2.jpg" alt="Memory 2" />
+          <span class="tag">#WithMyPerson</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo3.jpg" alt="Memory 3" />
+          <span class="tag">#OurForever</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo4.jpg" alt="Memory 4" />
+          <span class="tag">#GoldenHour</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo5.jpg" alt="Memory 5" />
+          <span class="tag">#Celebration</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo6.jpg" alt="Memory 6" />
+          <span class="tag">#JustUs</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo7.jpg" alt="Memory 7" />
+          <span class="tag">#NewMemory</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo8.jpg" alt="Memory 8" />
+          <span class="tag">#Forever</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo9.jpg" alt="Memory 9" />
+          <span class="tag">#Special</span>
+        </div>
+        <div class="photo-card">
+          <img src="images/photo10.jpg" alt="Memory 10" />
+          <span class="tag">#LoveYou</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section class="page" id="videos">
+      <h2 class="serif-title">Video Memories</h2>
+      <p class="sub-caption">Moving moments captured forever</p>
+
+      <div class="two-col">
+        <div class="aesthetic-card" style="cursor:default;">
+          <div style="height:150px;border-radius:14px;background:linear-gradient(135deg,#fde2ea,#f8c9d6);display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:14px;">▶️</div>
+          <h3>Special Clip 01</h3>
+          <p>Coming soon... yahan video embed hogi.</p>
+        </div>
+        <div class="aesthetic-card" style="cursor:default;">
+          <div style="height:150px;border-radius:14px;background:linear-gradient(135deg,#f8c9d6,#f4a9be);display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:14px;">🎥</div>
+          <h3>Special Clip 02</h3>
+          <p>Coming soon... yahan video embed hogi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="page" id="messages">
+      <h2 class="serif-title">Heartfelt Words</h2>
+      <p class="sub-caption">Straight from the heart</p>
+
+      <div class="quote-box">
+        <p>"2026 ka har din kuch khaas tha, lekin Tehsheem ke bina ye safar adhoora lagta."</p>
+        <span>— With Love 💜</span>
+      </div>
+      <div class="quote-box">
+        <p>"Tumhari muskurahat hi asli recap hai. 2027 aur bhi roshan ho."</p>
+        <span>— Always Yours ✨</span>
+      </div>
+      <div class="quote-box">
+        <p>"Yaadein dhundli ho sakti hain, lekin ehsaas hamesha zinda rehte hain."</p>
+        <span>— Forever & Always 🌸</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="contact">
+      <h2 class="serif-title">Send a Message</h2>
+      <p class="sub-caption">Write something beautiful</p>
+
+      <div class="aesthetic-card" style="cursor:default;">
+        <div class="form-row">
+          <label>Your Name</label>
+          <input type="text" id="cName" placeholder="Apna naam likhein..." />
+        </div>
+        <div class="form-row">
+          <label>Your Message</label>
+          <textarea rows="4" id="cMsg" placeholder="Kuch pyara sa likhein..."></textarea>
+        </div>
+        <button class="btn-pink" style="width:100%;justify-content:center;" onclick="sendMessage()">Send Message 💌</button>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <div class="nav-btn active" data-page="home" onclick="goPage('home', this)"><i>🏠</i><span>Home</span></div>
+      <div class="nav-btn" data-page="about" onclick="goPage('about', this)"><i>👤</i><span>About</span></div>
+      <div class="nav-btn" data-page="memories" onclick="goPage('memories', this)"><i>💭</i><span>Memory</span></div>
+      <div class="nav-btn" data-page="gallery" onclick="goPage('gallery', this)"><i>🖼️</i><span>Gallery</span></div>
+      <div class="nav-btn" data-page="videos" onclick="goPage('videos', this)"><i>🎬</i><span>Videos</span></div>
+      <div class="nav-btn" data-page="messages" onclick="goPage('messages', this)"><i>💌</i><span>Msgs</span></div>
+      <div class="nav-btn" data-page="contact" onclick="goPage('contact', this)"><i>📞</i><span>Contact</span></div>
+    </nav>
+  </div>
+
+  <script>
+    function enterApp() {
+      document.getElementById('landing').classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('landing').style.display = 'none';
+        document.getElementById('app').classList.add('show');
+        window.scrollTo(0, 0);
+      }, 550);
+    }
+
+    function goPage(pageId, btnEl) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const found = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+        if (found) found.classList.add('active');
+      }
+    }
+
+    function tick() {
+      const target = new Date('January 1, 2027 00:00:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('d').innerText = String(days).padStart(2, '0');
+      document.getElementById('h').innerText = String(hours).padStart(2, '0');
+      document.getElementById('m').innerText = String(mins).padStart(2, '0');
+      document.getElementById('s').innerText = String(secs).padStart(2, '0');
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    function sendMessage() {
+      const name = document.getElementById('cName').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+      if (!name || !msg) {
+        alert('Please naam aur message dono likhein! 💌');
+        return;
+      }
+      alert('Shukriya ' + name + '! Aapka message mil gaya 🌸');
+      document.getElementById('cName').value = '';
+      document.getElementById('cMsg').value = '';
+    }
+  </script>
+</body>
+</html>
